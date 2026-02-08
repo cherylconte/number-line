@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Custom Number Line</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: white;
+    text-align: center;
+    padding: 20px;
+  }
+
+  #controls {
+    margin-bottom: 20px;
+  }
+
+  input {
+    width: 80px;
+    padding: 5px;
+    margin: 0 5px;
+    font-size: 1rem;
+  }
+
+  canvas {
+    border: 1px solid #ccc;
+  }
+</style>
+</head>
+<body>
+
+<h2>Custom Number Line</h2>
+
+<div id="controls">
+  Start:
+  <input type="number" id="start" value="10">
+
+  End:
+  <input type="number" id="end" value="12">
+
+  Sections per unit:
+  <input type="number" id="sections" value="4" min="1">
+
+  <button onclick="drawNumberLine()">Draw</button>
+</div>
+
+<canvas id="line" width="700" height="150"></canvas>
+
+<script>
+function drawNumberLine() {
+  const canvas = document.getElementById("line");
+  const ctx = canvas.getContext("2d");
+
+  const start = parseFloat(document.getElementById("start").value);
+  const end = parseFloat(document.getElementById("end").value);
+  const sections = parseInt(document.getElementById("sections").value);
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const padding = 50;
+  const y = canvas.height / 2;
+  const totalUnits = end - start;
+  const totalSections = totalUnits * sections;
+  const spacing = (canvas.width - 2 * padding) / totalSections;
+
+  // Draw base line
+  ctx.beginPath();
+  ctx.moveTo(padding, y);
+  ctx.lineTo(canvas.width - padding, y);
+  ctx.stroke();
+
+  ctx.font = "14px Arial";
+  ctx.textAlign = "center";
+
+  for (let i = 0; i <= totalSections; i++) {
+    const x = padding + i * spacing;
+    const value = start + i / sections;
+
+    // Tick mark
+    ctx.beginPath();
+    ctx.moveTo(x, y - (i % sections === 0 ? 15 : 8));
+    ctx.lineTo(x, y + (i % sections === 0 ? 15 : 8));
+    ctx.stroke();
+
+    // Label whole numbers
+    if (i % sections === 0) {
+      ctx.fillText(value, x, y + 35);
+    }
+  }
+}
+
+drawNumberLine();
+</script>
+
+</body>
+</html>
